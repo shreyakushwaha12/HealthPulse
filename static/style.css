@@ -1,1 +1,923 @@
 
+/* =========================================================
+   HEALTHPULSE — CLEANED MODERN BLUE + TEAL THEME
+   Duplicate CSS rules removed and consolidated.
+   ========================================================= */
+
+:root {
+    --hp-navy: #073b5c;
+    --hp-blue: #087fa8;
+    --hp-cyan: #16c7d8;
+    --hp-teal: #16a99a;
+    --hp-mint: #dff8f4;
+    --hp-bg: #eaf5fa;
+    --hp-surface: #ffffff;
+    --hp-text: #17364a;
+    --hp-muted: #6c8796;
+    --hp-border: #d9eaf0;
+    --hp-shadow: 0 12px 32px rgba(7, 59, 92, 0.09);
+}
+
+/* =========================================================
+   GLOBAL RESET AND BACKGROUND
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--hp-text);
+    background:
+        radial-gradient(circle at 8% 15%, #d5efff 0, transparent 280px),
+        radial-gradient(circle at 92% 42%, #d2f5e9 0, transparent 300px),
+        radial-gradient(circle at 15% 90%, #e5e0ff 0, transparent 260px),
+        linear-gradient(135deg, #f4faff, #eaf5fc);
+    background-attachment: fixed;
+}
+
+/* Visible dotted background pattern */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.75;
+    background-image: radial-gradient(
+        circle,
+        rgba(30, 135, 180, 0.32) 2px,
+        transparent 2.8px
+    );
+    background-size: 24px 24px;
+    mask-image: linear-gradient(
+        120deg,
+        black 0%,
+        transparent 48%,
+        transparent 58%,
+        black 100%
+    );
+}
+
+/* Decorative background rings */
+body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    width: 420px;
+    height: 420px;
+    right: -130px;
+    top: 170px;
+    border: 3px solid rgba(25, 157, 190, 0.25);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 22px rgba(25, 157, 190, 0.09),
+        0 0 0 48px rgba(25, 157, 190, 0.075),
+        0 0 0 76px rgba(25, 157, 190, 0.055),
+        0 0 0 108px rgba(25, 157, 190, 0.035);
+    pointer-events: none;
+}
+
+/* =========================================================
+   NAVIGATION BAR
+   ========================================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 76px;
+    padding: 15px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    color: #fff;
+    background: linear-gradient(
+        110deg,
+        #052f50 0%,
+        #075d83 52%,
+        #079ca9 100%
+    );
+    box-shadow: 0 8px 24px rgba(5, 47, 80, 0.20);
+    position: relative;
+    overflow: hidden;
+}
+
+.navbar::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 150px;
+    right: 18%;
+    top: -100px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.navbar h2,
+.navbar .logo {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: #fff;
+    font-size: 26px;
+    font-weight: 750;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+
+.navbar h2 span,
+.navbar .logo span {
+    color: #48e2e2;
+}
+
+.navbar > span {
+    font-size: 14px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    margin-left: auto;
+    color: #fff;
+    font-size: 14px;
+    white-space: nowrap;
+    position: relative;
+    z-index: 1;
+}
+
+.logout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 11px;
+    color: var(--hp-navy);
+    background: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.logout-btn:hover {
+    color: #fff;
+    background: var(--hp-teal);
+    border-color: var(--hp-teal);
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   PAGE CONTAINER
+   ========================================================= */
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 88%;
+    max-width: 1280px;
+    margin: 32px auto 48px;
+}
+
+/* =========================================================
+   WELCOME SECTION
+   ========================================================= */
+
+.welcome {
+    min-height: 190px;
+    margin-bottom: 28px;
+    padding: 30px 34px;
+    border-radius: 24px;
+    color: #fff;
+    background:
+        radial-gradient(
+            circle at 82% 35%,
+            rgba(33, 226, 226, 0.30),
+            transparent 10rem
+        ),
+        linear-gradient(
+            115deg,
+            #073653 0%,
+            #087da1 58%,
+            #10a9b0 100%
+        );
+    box-shadow: 0 16px 35px rgba(5, 77, 111, 0.20);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.welcome::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 250px;
+    height: 250px;
+    right: 5%;
+    top: -95px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 24px rgba(255, 255, 255, 0.035),
+        0 0 0 50px rgba(255, 255, 255, 0.025);
+}
+
+.welcome::after {
+    content: "♡";
+    position: absolute;
+    right: 10%;
+    top: 12px;
+    color: rgba(119, 255, 247, 0.20);
+    font-size: 150px;
+    line-height: 1;
+    font-weight: 300;
+    pointer-events: none;
+}
+
+.welcome h1 {
+    max-width: 650px;
+    margin: 0 0 10px;
+    color: #fff;
+    font-size: clamp(25px, 3vw, 36px);
+    line-height: 1.2;
+    font-weight: 750;
+    position: relative;
+    z-index: 1;
+}
+
+.welcome p {
+    max-width: 620px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 16px;
+    line-height: 1.65;
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================================
+   HEALTH METRIC CARDS
+   ========================================================= */
+
+.health-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.card {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--hp-border);
+    border-radius: 20px;
+    background: var(--hp-surface);
+    box-shadow: var(--hp-shadow);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    right: -35px;
+    top: -38px;
+    border-radius: 50%;
+    background: rgba(22, 199, 216, 0.08);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 17px 34px rgba(7, 59, 92, 0.14);
+}
+
+.card h3 {
+    margin-bottom: 14px;
+    color: #31566b;
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.value,
+.card .value {
+    margin: 10px 0;
+    color: var(--hp-blue);
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.value small {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.description,
+.card .description {
+    color: var(--hp-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Individual metric accents */
+.health-cards .card:nth-child(1) {
+    border-top: 4px solid #ef7180;
+}
+
+.health-cards .card:nth-child(2) {
+    border-top: 4px solid #27a9e0;
+}
+
+.health-cards .card:nth-child(3) {
+    border-top: 4px solid #20b995;
+}
+
+.health-cards .card:nth-child(4) {
+    border-top: 4px solid #8b7be8;
+}
+
+/* =========================================================
+   GENERAL CONTENT SECTIONS
+   ========================================================= */
+
+.info-section {
+    margin-top: 24px;
+    padding: 24px;
+    border: 1px solid var(--hp-border);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: var(--hp-shadow);
+}
+
+.info-section > h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 58px;
+    margin: 0 0 22px;
+    padding: 14px 20px;
+    border: 1px solid #cce7ec;
+    border-left: 5px solid #159bb5;
+    border-radius: 13px;
+    color: #123f5c;
+    background: linear-gradient(110deg, #e3f3ff, #e7f8f5);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    box-shadow: 0 4px 13px rgba(25, 100, 130, 0.08);
+    transition: 0.25s ease;
+}
+
+.info-section > h2:hover {
+    background: linear-gradient(110deg, #d9edff, #d9f5ee);
+    border-left-color: #0baf9b;
+    box-shadow: 0 7px 18px rgba(25, 100, 130, 0.12);
+}
+
+.info-section p {
+    color: var(--hp-muted);
+    line-height: 1.7;
+}
+
+/* =========================================================
+   HEALTH INSIGHTS
+   Supports insight-danger, insight-warning, insight-normal
+   ========================================================= */
+
+#healthInsights {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+#healthInsights .insight-item {
+    margin: 0;
+    padding: 16px 18px;
+    border: 1px solid transparent;
+    border-left: 5px solid;
+    border-radius: 14px;
+    transition: all 0.25s ease;
+}
+
+#healthInsights .insight-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#healthInsights .insight-heading strong {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+#healthInsights .insight-icon {
+    font-size: 17px;
+}
+
+#healthInsights .insight-status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+#healthInsights .insight-item p {
+    margin: 9px 0 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    line-height: 1.6;
+}
+
+/* Red — High */
+#healthInsights .insight-danger {
+    background: #fff0f0;
+    border-color: #e53935;
+    color: #a51e1e;
+}
+
+#healthInsights .insight-danger .insight-status {
+    background: #e53935;
+    color: #fff;
+}
+
+/* Orange — Warning */
+#healthInsights .insight-warning {
+    background: #fff6e8;
+    border-color: #f39c12;
+    color: #945700;
+}
+
+#healthInsights .insight-warning .insight-status {
+    background: #f39c12;
+    color: #fff;
+}
+
+/* Green — Normal */
+#healthInsights .insight-normal {
+    background: #edfaf1;
+    border-color: #27ae60;
+    color: #176b39;
+}
+
+#healthInsights .insight-normal .insight-status {
+    background: #27ae60;
+    color: #fff;
+}
+
+/* =========================================================
+   ADVANCED ANALYSIS AND ALERTS
+   ========================================================= */
+
+#advancedAnalysis,
+#healthPrediction,
+#healthAlerts {
+    margin-top: 12px;
+    padding: 17px;
+    border: 1px solid var(--hp-border);
+    border-radius: 14px;
+    color: var(--hp-text);
+    background: #f2f9fc;
+    line-height: 1.7;
+}
+
+#advancedAnalysis p,
+#healthPrediction p,
+#healthAlerts p {
+    margin: 9px 0;
+}
+
+#healthAlerts .warning {
+    padding: 11px;
+    border-radius: 9px;
+    color: #a83232;
+    background: #fff0ef;
+    font-weight: 650;
+}
+
+#notificationStatus {
+    margin-top: 12px;
+    color: var(--hp-teal);
+    font-weight: 650;
+}
+
+/* =========================================================
+   CHARTS
+   ========================================================= */
+
+.chart-container {
+    position: relative;
+    min-height: 320px;
+    margin-top: 24px;
+    padding: 24px;
+    overflow: hidden;
+    border: 1px solid #e3edf5;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #fff, #f5faff);
+    box-shadow: 0 8px 24px rgba(30, 75, 110, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Chart accent colours */
+.chart-container:nth-of-type(1) {
+    border-top: 5px solid #35a7e8;
+}
+
+.chart-container:nth-of-type(2) {
+    border-top: 5px solid #23b99a;
+}
+
+.chart-container:nth-of-type(3) {
+    border-top: 5px solid #9278e8;
+}
+
+.chart-container:nth-of-type(4) {
+    border-top: 5px solid #f0a34a;
+}
+
+/* Chart headings */
+.chart-container > h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 12px 15px;
+    border-bottom: 1px solid #e8eff5;
+    border-left: 4px solid #249bb5;
+    border-radius: 10px;
+    color: #164665;
+    background: linear-gradient(110deg, #edf6ff, #effaf7);
+    font-size: 19px;
+    font-weight: 750;
+    letter-spacing: 0.2px;
+}
+
+.chart-container > h3::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 23px;
+    border-radius: 5px;
+    background: linear-gradient(180deg, #16a9c7, #20b99b);
+}
+
+.chart-container canvas {
+    display: block;
+    position: relative;
+    width: 100% !important;
+    max-width: 100%;
+    max-height: 260px;
+    background: transparent !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .chart-container:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 13px 30px rgba(30, 75, 110, 0.13);
+    }
+}
+
+/* =========================================================
+   HISTORY
+   ========================================================= */
+
+#historyContainer,
+#mapMessage {
+    margin-top: 12px;
+}
+
+.history-card {
+    margin-top: 14px;
+    padding: 16px;
+    border: 1px solid var(--hp-border);
+    border-left: 4px solid var(--hp-teal);
+    border-radius: 12px;
+    background: #f5fbfd;
+}
+
+.history-card p {
+    margin: 7px 0;
+    color: #35556a;
+}
+
+/* =========================================================
+   BUTTONS AND FORM CONTROLS
+   ========================================================= */
+
+button {
+    margin-top: 14px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 11px;
+    color: #fff;
+    background: linear-gradient(110deg, var(--hp-blue), var(--hp-teal));
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 13px rgba(8, 127, 168, 0.18);
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+button:hover {
+    filter: brightness(0.94);
+    transform: translateY(-2px);
+}
+
+input,
+select,
+textarea {
+    max-width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #cfe2e9;
+    border-radius: 10px;
+    color: var(--hp-text);
+    background: #fbfeff;
+    font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--hp-cyan);
+    box-shadow: 0 0 0 3px rgba(22, 199, 216, 0.14);
+}
+
+#healthForm input {
+    width: 100%;
+}
+
+/* =========================================================
+   NEARBY DOCTORS SECTION
+   ========================================================= */
+
+#doctorSection,
+.doctor-section {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin-top: 20px;
+    padding: 18px 20px;
+    border: 1px solid #dcebf2;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff, #f4fbff);
+    box-shadow: 0 6px 20px rgba(30, 80, 110, 0.07);
+}
+
+#doctorSection h2,
+.doctor-section h2 {
+    margin: 0 0 16px;
+    color: #123f5c;
+    font-size: 21px;
+}
+
+#doctorSection p,
+.doctor-section p {
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+#doctorMap {
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+/* Hide map until an iframe is added */
+#doctorMap:empty,
+#doctorMap:not(:has(iframe[src])) {
+    display: none;
+}
+
+/* Map frame appears after searching */
+#doctorMap:has(iframe[src]) {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid #dcebf2;
+    border-radius: 15px;
+    background: #fff;
+}
+
+#doctorMap iframe {
+    display: block;
+    width: 100%;
+    height: 380px;
+    min-height: 320px;
+    max-width: 100%;
+    border: 0;
+    border-radius: 10px;
+}
+
+#doctorResults {
+    width: 100%;
+    height: auto;
+    margin-top: 15px;
+}
+
+/* =========================================================
+   DISCLAIMER
+   ========================================================= */
+
+.disclaimer {
+    margin-top: 28px;
+    color: #8298a4;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   TABLET RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 950px) {
+    .container {
+        width: 92%;
+    }
+
+    .health-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   MOBILE RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 600px) {
+    body::after {
+        width: 230px;
+        height: 230px;
+        right: -110px;
+        top: 200px;
+    }
+
+    body::before {
+        background-size: 20px 20px;
+    }
+
+    .navbar {
+        min-height: 64px;
+        padding: 11px 13px;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+
+    .navbar h2,
+    .navbar .logo {
+        font-size: 19px;
+    }
+
+    .user-info {
+        gap: 7px;
+        font-size: 11px;
+    }
+
+    .user-info span {
+        font-size: 11px;
+    }
+
+    .logout-btn {
+        padding: 8px 10px;
+        border-radius: 9px;
+        font-size: 11px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 20px auto 32px;
+    }
+
+    .welcome {
+        min-height: 160px;
+        padding: 23px 20px;
+        margin-bottom: 20px;
+        border-radius: 19px;
+    }
+
+    .welcome::after {
+        right: 3%;
+        top: 30px;
+        font-size: 105px;
+    }
+
+    .welcome h1 {
+        max-width: 75%;
+        font-size: 25px;
+    }
+
+    .welcome p {
+        max-width: 78%;
+        font-size: 13px;
+    }
+
+    .health-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+        margin-top: 18px;
+    }
+
+    .card {
+        padding: 15px;
+        border-radius: 16px;
+    }
+
+    .card h3 {
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+
+    .value,
+    .card .value {
+        font-size: 23px;
+    }
+
+    .description,
+    .card .description {
+        font-size: 11px;
+    }
+
+    .info-section {
+        margin-top: 17px;
+        padding: 17px;
+        border-radius: 16px;
+    }
+
+    .info-section > h2 {
+        min-height: 50px;
+        padding: 12px 14px;
+        font-size: 18px;
+    }
+
+    .chart-container {
+        min-height: 275px;
+        margin-top: 17px;
+        padding: 17px 14px;
+        border-radius: 16px;
+    }
+
+    .chart-container > h3 {
+        margin-bottom: 15px;
+        padding: 10px 12px;
+        font-size: 15px;
+    }
+
+    .chart-container canvas {
+        max-height: 215px;
+    }
+
+    #doctorSection,
+    .doctor-section {
+        padding: 16px;
+    }
+
+    #doctorMap iframe {
+        height: 300px;
+        min-height: 280px;
+    }
+}
+
+/* =========================================================
+   EXTRA SMALL MOBILE SCREENS
+   ========================================================= */
+
+@media (max-width: 360px) {
+    .navbar h2,
+    .navbar .logo {
+        font-size: 17px;
+    }
+
+    .user-info {
+        gap: 5px;
+    }
+
+    .user-info span {
+        font-size: 10px;
+    }
+
+    .logout-btn {
+        padding: 7px 8px;
+        font-size: 10px;
+    }
+}
